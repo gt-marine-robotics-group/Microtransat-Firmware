@@ -1,2 +1,18 @@
 This directory is intended for more complex tests that cannot be effectively unit tested
 Follow instructions in main.cpp for running these tests
+
+COBS USB serial test
+--------------------
+
+1. In `src/main.cpp`, make sure `integration/cobs_test.hpp` is the active integration
+   test include and the other integration test includes are commented out.
+2. Build and upload the Pico firmware.
+3. Install `uv` on the Raspberry Pi if it is not already available.
+4. Connect the Pico to the Raspberry Pi over USB and run:
+   `./integration/cobs_test.py /dev/ttyACM0`
+   The script declares and installs its own Python dependencies through `uv`.
+5. Enter text at the prompt. The Pico returns a framed `Recv: <text>` response.
+
+The firmware intentionally does not use `Serial.print()`: unframed output on the same
+USB serial connection would corrupt the COBS packet stream. Input is limited to 250
+bytes, making each response at most 256 bytes including the `Recv: ` prefix.
