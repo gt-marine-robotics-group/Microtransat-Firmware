@@ -3,10 +3,10 @@
 #include "SoftwareSerial.h"
 
 // rx pico goes to tx gps and vice versa
-// physical pin 27 - gp 21
-// physical pin 26 - gp 20
+// physical pin 1 - gp 0
+// physical pin 2 - gp 1
 // software uses GP numbering
-SoftwareSerial serial_connection(21, 20);
+SoftwareSerial serial_connection(1, 0);
 
 
 TinyGPSPlus gps;
