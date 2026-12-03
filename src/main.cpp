@@ -11,7 +11,8 @@
 // #include "../integration/gps_test.hpp" // Testing file to run
 // #include "../integration/AS5600_test.hpp"
 // #include "../integration/servo_test.hpp"
-#include "../integration/bno85_test.hpp"
+#include "../integration/cobs_test.hpp"
+// #include "../integration/bno85_test.hpp"
 #endif
 //////////////////////////////////////////////////////////////
 
